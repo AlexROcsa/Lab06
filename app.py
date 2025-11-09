@@ -9,6 +9,21 @@ def generar_reporte(montos):
     """TODO: total, cantidad, promedio, max, min"""
     return {"total": 0, "cantidad": 0, "promedio": 0, "max": 0, "min": 0}
 
+def validar_montos(montos):
+    validados = []
+    for i, m in enumerate(montos):
+        try:
+            valor = float(m) 
+            if valor < 0:
+                print(f"[AVISO] Monto negativo en posición {i}: {m} -> 0") 
+                valor = 0.0
+                validados.append(valor) 
+        except Exception:
+            print(f"[AVISO] Monto inválido en posición {i}: {m} -> 0") 
+            validados.append(0.0)
+            return validados
+
+
 if __name__ == "main":
     ventas = leer_ventas()
     ventas = validar_montos(ventas) 
